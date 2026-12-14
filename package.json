@@ -2,16 +2,16 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"npm run dev:server\" \"npm run dev:queue\" \"npm run dev:vite\"",
-        "dev:server": "nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
-        "dev:queue": "nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
-        "dev:vite": "vp dev",
-        "build": "vp build",
-        "build:ssr": "vp build && vp build --ssr",
-        "ssr": "node bootstrap/ssr/app.js",
-        "types:check": "tsc --noEmit",
-        "check": "vp check",
-        "check:fix": "vp check --fix"
+        "dev": "bun --bun x concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
+        "dev:server": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
+        "dev:queue": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
+        "dev:vite": "bun --bun x vp dev",
+        "build": "bun --bun x vp build",
+        "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
+        "ssr": "bun bootstrap/ssr/app.js",
+        "types:check": "bun --bun x tsc --noEmit",
+        "check": "bun --bun x vp check",
+        "check:fix": "bun --bun x vp check --fix"
     },
     "dependencies": {
         "@inertiajs/react": "^3.8.0",
@@ -37,6 +37,6 @@
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     },
     "engines": {
-        "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+        "bun": ">=1.4.5"
     }
 }

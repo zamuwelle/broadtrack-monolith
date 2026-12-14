@@ -21,6 +21,18 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
 
+## Local development
+
+Install Rust, Bun 1.4.5 or newer, and PostgreSQL. Configure `.env` for your database, then run:
+
+```sh
+bun install --frozen-lockfile
+laravel migrate
+bun run dev
+```
+
+Use `bun run dev` rather than `laravel dev`: the Laravel CLI invokes npm. Run `bun run types:check`, `bun run check`, and `bun run build` for frontend checks and assets. The backend and queue remain Rust processes; Bun runs the frontend tooling.
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
