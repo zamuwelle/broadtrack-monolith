@@ -1,7 +1,6 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
     "formatter": { "enabled": false },
-    "assist": { "enabled": false },
     "css": { "parser": { "tailwindDirectives": true } },
     "html": { "experimentalFullSupportEnabled": true }
 }

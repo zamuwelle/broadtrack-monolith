@@ -3,7 +3,16 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus'
 const lint = {
     extends: [cloudflare],
     env: cloudflare.env,
-    ignorePatterns: [...cloudflare.ignorePatterns, 'public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**', '.agents/**', '.claude/**', 'tools/oxlint/anti-slop/**'],
+    ignorePatterns: [
+        ...cloudflare.ignorePatterns,
+        'public/**',
+        'bootstrap/ssr/**',
+        'storage/**',
+        'target/**',
+        '.agents/**',
+        '.claude/**',
+        'tools/oxlint/anti-slop/**'
+    ],
     jsPlugins: [{ name: 'anti-slop', specifier: './tools/oxlint/anti-slop/index.ts' }],
     rules: {
         'oxc/no-accumulating-spread': 'error',
