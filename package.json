@@ -10,8 +10,8 @@
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
         "ssr": "bun bootstrap/ssr/app.js",
         "types:check": "bun --bun x tsc --noEmit",
-        "check": "bun --bun x vp check",
-        "check:fix": "bun --bun x vp check --fix"
+        "check": "bun --bun x vp check && biome lint resources vite.config.ts oxlint.config.ts oxfmt.config.ts",
+        "check:fix": "bun --bun x vp check --fix && biome lint --write resources vite.config.ts oxlint.config.ts oxfmt.config.ts"
     },
     "dependencies": {
         "@inertiajs/react": "^3.8.0",
@@ -27,6 +27,7 @@
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     },
     "devDependencies": {
+        "@biomejs/biome": "^2.6.11",
         "@cloudflare/oxlint-config": "^0.3.0",
         "@oxlint/plugins": "1.94.0",
         "@types/node": "^22.13.5",
