@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "install-anti-slop": {
+      "commit": "63dbb09f73438e550a6991dc6d778f979ffbf183",
+      "computedHash": "3d0294ca7cca885e1c676fe52ca49f127089ec7aa6e6e3e5fb2d9a38333ad1b3",
+      "skillPath": "skills/install-anti-slop/SKILL.md",
+      "source": "dmmulroy/anti-slop",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
