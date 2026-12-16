@@ -4,14 +4,12 @@ import react from '@vitejs/plugin-react'
 import laravel from 'laravel-vite-plugin'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 import lint from './oxlint.config'
-import fmt from './oxfmt.config'
 
 export default defineConfig({
     lint: {
         ...lint,
         options: { denyWarnings: true, typeAware: true, typeCheck: true }
     },
-    fmt,
     plugins: lazyPlugins(() => [
         laravel({
             input: 'resources/js/app.tsx',

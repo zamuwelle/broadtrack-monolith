@@ -10,8 +10,8 @@
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
         "ssr": "bun bootstrap/ssr/app.js",
         "types:check": "bun --bun x tsc --noEmit",
-        "check": "bun --bun x vp check && biome lint resources vite.config.ts oxlint.config.ts oxfmt.config.ts",
-        "check:fix": "bun --bun x vp check --fix && biome lint --write resources vite.config.ts oxlint.config.ts oxfmt.config.ts"
+        "check": "bun fmt --check && bun --bun x vp check --no-fmt && biome lint .",
+        "check:fix": "bun fmt && bun --bun x vp check --no-fmt --fix && biome lint --write ."
     },
     "dependencies": {
         "@inertiajs/react": "^3.8.0",
