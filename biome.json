@@ -1,6 +1,18 @@
 {
-    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
-    "files": { "includes": ["resources/**", "vite.config.ts", "oxlint.config.ts"] },
+    "files": {
+        "includes": [
+            "**",
+            "!!**/dist",
+            "!!**/coverage",
+            "!!**/vendor",
+            "!!public/build",
+            "!!bootstrap/ssr",
+            "!!storage/framework",
+            "!!target",
+            "!!.agents",
+            "!!.claude"
+        ]
+    },
     "formatter": { "enabled": false },
     "css": { "parser": { "tailwindDirectives": true } },
     "html": { "experimentalFullSupportEnabled": true }

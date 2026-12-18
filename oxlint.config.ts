@@ -1,4 +1,5 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus'
+import type { OxlintConfig } from 'vite-plus/lint'
 
 const lint = {
     extends: [cloudflare],
@@ -9,11 +10,23 @@ const lint = {
         'bootstrap/ssr/**',
         'storage/**',
         'target/**',
-        '.agents/**',
-        '.claude/**',
-        'tools/oxlint/anti-slop/**'
+        '**/.agent/**',
+        '**/.agents/**',
+        '**/.claude/**',
+        '**/.codex/**',
+        '**/.continue/**',
+        '**/.cursor/**',
+        '**/.gemini/**',
+        '**/.opencode/**',
+        '**/.pi/**',
+        '**/.roo/**',
+        '**/.windsurf/**',
+        '**/dist/**',
+        '**/coverage/**',
+        '**/vendor/**'
     ],
-    jsPlugins: [{ name: 'anti-slop', specifier: './tools/oxlint/anti-slop/index.ts' }],
+    options: { denyWarnings: true, typeAware: true, typeCheck: true },
+    jsPlugins: [{ name: 'anti-slop', specifier: './vendor/anti-slop/index.ts' }],
     rules: {
         'oxc/no-accumulating-spread': 'error',
         'anti-slop/no-array-filter-map': 'error',
@@ -34,7 +47,7 @@ const lint = {
         'anti-slop/no-widen-then-assert': 'error',
         'anti-slop/require-readable-spacing': 'error',
         'anti-slop/require-safety-comment-for-type-assertion': 'error'
-    } as const
-}
+    }
+} satisfies OxlintConfig
 
 export default lint

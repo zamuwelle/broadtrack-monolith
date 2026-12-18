@@ -10,12 +10,12 @@
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
         "ssr": "bun bootstrap/ssr/app.js",
         "types:check": "bun --bun x tsc --noEmit",
-        "check": "bun fmt --check && bun --bun x vp check --no-fmt && biome lint .",
-        "check:fix": "bun fmt && bun --bun x vp check --no-fmt --fix && biome lint --write ."
+        "check": "bun fmt --check && bun --bun x vp check --no-fmt && bun --bun x biome lint .",
+        "check:fix": "bun fmt && bun --bun x vp check --no-fmt --fix && bun --bun x biome lint --write ."
     },
     "dependencies": {
-        "@inertiajs/react": "^3.8.0",
-        "@inertiajs/vite": "^3.8.0",
+        "@inertiajs/react": "^3.12.0",
+        "@inertiajs/vite": "^3.12.0",
         "@tailwindcss/vite": "^4.3.3",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
@@ -24,21 +24,19 @@
         "react-dom": "^19.3.0",
         "tailwindcss": "^4.3.3",
         "typescript": "^5.9.3",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@cloudflare/oxlint-config": "^0.3.0",
-        "@oxlint/plugins": "1.94.0",
         "@types/node": "^22.13.5",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
         "nodemon": "3.1.11",
-        "oxlint": "1.94.0",
-        "vite-plus": "1.8.0"
+        "vite-plus": "^1.11.0"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
     },
     "engines": {
         "bun": ">=1.4.5"

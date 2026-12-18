@@ -1,8 +1,23 @@
+[run]
+bun = true
+
 [fmt]
 printWidth = 120
 tabWidth = 4
 singleQuote = true
 semi = false
 trailingComma = "none"
-ignorePatterns = ["**/*.md", "resources/views/**", ".agents/**", ".claude/**", "tools/oxlint/anti-slop/**"]
+ignorePatterns = [
+    "**/*.md",
+    "resources/views/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/vendor/**",
+    "public/build/**",
+    "bootstrap/ssr/**",
+    "storage/framework/**",
+    "target/**",
+    ".agents/**",
+    ".claude/**"
+]
 sortPackageJson = true

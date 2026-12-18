@@ -6,10 +6,7 @@ import { defineConfig, lazyPlugins } from 'vite-plus'
 import lint from './oxlint.config'
 
 export default defineConfig({
-    lint: {
-        ...lint,
-        options: { denyWarnings: true, typeAware: true, typeCheck: true }
-    },
+    lint,
     plugins: lazyPlugins(() => [
         laravel({
             input: 'resources/js/app.tsx',
