@@ -8,16 +8,30 @@ singleQuote = true
 semi = false
 trailingComma = "none"
 ignorePatterns = [
-    "**/*.md",
-    "resources/views/**",
-    "**/dist/**",
+    ".agents/**",
+    ".claude/**",
+    "**/.agent/**",
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.codex/**",
+    "**/.continue/**",
+    "**/.cursor/**",
+    "**/.gemini/**",
+    "**/.opencode/**",
+    "**/.pi/**",
+    "**/.roo/**",
+    "**/.windsurf/**",
     "**/coverage/**",
+    "**/dist/**",
     "**/vendor/**",
     "public/build/**",
+    "target/**",
     "bootstrap/ssr/**",
     "storage/framework/**",
-    "target/**",
-    ".agents/**",
-    ".claude/**"
+    "**/*.md",
+    "resources/views/**"
 ]
-sortPackageJson = true
+useTabs = false
+
+[fmt.sortPackageJson]
+sortScripts = true

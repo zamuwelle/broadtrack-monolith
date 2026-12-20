@@ -2,16 +2,16 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "bun --bun x concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
-        "dev:server": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
-        "dev:queue": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
-        "dev:vite": "bun --bun x vp dev",
         "build": "bun --bun x vp build",
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
-        "ssr": "bun bootstrap/ssr/app.js",
-        "types:check": "bun --bun x tsc --noEmit",
         "check": "bun fmt --check && bun --bun x vp check --no-fmt && bun --bun x biome lint .",
-        "check:fix": "bun fmt && bun --bun x vp check --no-fmt --fix && bun --bun x biome lint --write ."
+        "check:fix": "bun fmt && bun --bun x vp check --no-fmt --fix && bun --bun x biome lint --write .",
+        "dev": "bun --bun x concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
+        "dev:queue": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
+        "dev:server": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
+        "dev:vite": "bun --bun x vp dev",
+        "ssr": "bun bootstrap/ssr/app.js",
+        "types:check": "bun --bun x tsc --noEmit"
     },
     "dependencies": {
         "@inertiajs/react": "^3.12.0",
@@ -23,20 +23,20 @@
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "tailwindcss": "^4.3.5",
-        "typescript": "^5.9.3",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
+        "typescript": "^7.1.2",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@cloudflare/oxlint-config": "^0.3.0",
-        "@types/node": "^22.20.8",
+        "@types/node": "^26.6.12",
         "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^3.2.1",
-        "nodemon": "3.1.11",
-        "vite-plus": "^1.11.0"
+        "nodemon": "3.1.14",
+        "vite-plus": "^1.11.1"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
     },
     "engines": {
         "bun": ">=1.4.5"

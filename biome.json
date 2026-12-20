@@ -2,15 +2,26 @@
     "files": {
         "includes": [
             "**",
-            "!!**/dist",
+            "!!.agents",
+            "!!.claude",
+            "!!**/.agent",
+            "!!**/.agents",
+            "!!**/.claude",
+            "!!**/.codex",
+            "!!**/.continue",
+            "!!**/.cursor",
+            "!!**/.gemini",
+            "!!**/.opencode",
+            "!!**/.pi",
+            "!!**/.roo",
+            "!!**/.windsurf",
             "!!**/coverage",
+            "!!**/dist",
             "!!**/vendor",
             "!!public/build",
-            "!!bootstrap/ssr",
-            "!!storage/framework",
             "!!target",
-            "!!.agents",
-            "!!.claude"
+            "!!bootstrap/ssr",
+            "!!storage/framework"
         ]
     },
     "formatter": { "enabled": false },
