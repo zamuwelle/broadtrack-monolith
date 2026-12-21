@@ -4,15 +4,13 @@
     "scripts": {
         "build": "bun --bun x vp build",
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
-        "check": "bun fmt --no-script --check && bun lint --no-script && bun --bun x biome lint . && bun run compat",
-        "check:fix": "bun fmt --no-script && bun lint --no-script --fix && bun --bun x biome lint --write . && bun run compat",
-        "compat": "bun ./vendor/mdn-compat.mjs",
+        "check": "bun fmt --no-script --check && bun lint --no-script --type-aware --type-check && bun --bun x biome lint . && bun ./vendor/mdn-compat.mjs",
+        "check:fix": "bun --bun x biome lint --write . && bun lint --no-script --fix && bun fmt --no-script && bun run check",
         "dev": "bun --bun x concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
         "dev:queue": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
         "dev:server": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
         "dev:vite": "bun --bun x vp dev",
-        "ssr": "bun bootstrap/ssr/app.js",
-        "types:check": "bun --bun x tsc --noEmit"
+        "ssr": "bun bootstrap/ssr/app.js"
     },
     "dependencies": {
         "@inertiajs/react": "^3.12.0",
@@ -33,7 +31,7 @@
         "@biomejs/biome": "^2.6.11",
         "@cloudflare/oxlint-config": "^0.3.0",
         "@mdn/browser-compat-data": "^8.1.14",
-        "@oxlint/plugins": "^1.98.0",
+        "@oxlint/plugins": "^1.99.0",
         "@types/node": "^26.6.12",
         "baseline-browser-mapping": "^2.11.46",
         "concurrently": "^10.1.0",
