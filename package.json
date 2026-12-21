@@ -4,8 +4,9 @@
     "scripts": {
         "build": "bun --bun x vp build",
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
-        "check": "bun fmt --no-script --check && bun lint --no-script && bun --bun x biome lint .",
-        "check:fix": "bun fmt --no-script && bun lint --no-script --fix && bun --bun x biome lint --write .",
+        "check": "bun fmt --no-script --check && bun lint --no-script && bun --bun x biome lint . && bun run compat",
+        "check:fix": "bun fmt --no-script && bun lint --no-script --fix && bun --bun x biome lint --write . && bun run compat",
+        "compat": "bun ./vendor/mdn-compat.mjs",
         "dev": "bun --bun x concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
         "dev:queue": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
         "dev:server": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
@@ -27,19 +28,27 @@
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
     },
     "devDependencies": {
+        "@babel/parser": "^8.1.9",
+        "@babel/traverse": "^8.1.8",
         "@biomejs/biome": "^2.6.11",
         "@cloudflare/oxlint-config": "^0.3.0",
+        "@mdn/browser-compat-data": "^8.1.14",
         "@oxlint/plugins": "^1.98.0",
         "@types/node": "^26.6.12",
+        "baseline-browser-mapping": "^2.11.46",
         "concurrently": "^10.1.0",
+        "css-tree": "^3.2.1",
         "laravel-vite-plugin": "^3.2.1",
         "nodemon": "3.1.14",
-        "vite-plus": "^1.11.1"
+        "parse5": "^8.1.1",
+        "semver": "^7.8.6",
+        "vite-plus": "^1.11.1",
+        "web-features": "^3.51.0"
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
     },
     "engines": {
-        "bun": ">=1.4.5"
+        "bun": ">=1.5.0"
     }
 }
