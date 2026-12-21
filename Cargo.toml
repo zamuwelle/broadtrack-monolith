@@ -24,3 +24,16 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+[lints.rust]
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+unused_lifetimes = "warn"
+
+[lints.clippy]
+allow_attributes_without_reason = "warn"
+map_err_ignore = "warn"
+needless_pass_by_value = "warn"
+redundant_clone = "warn"
+redundant_type_annotations = "warn"
+undocumented_unsafe_blocks = "warn"
