@@ -1,8 +1,8 @@
-import cloudflare from '@cloudflare/oxlint-config/vite-plus'
+import cloudflare from '@cloudflare/oxlint-config'
 import type { OxlintConfig } from 'vite-plus/lint'
 
 const lint = {
-    extends: [cloudflare],
+    extends: [{ ...cloudflare, rules: { ...cloudflare.rules, '@typescript-eslint/await-thenable': 'error' } }],
     env: cloudflare.env,
     ignorePatterns: [
         '**/.agent/**',

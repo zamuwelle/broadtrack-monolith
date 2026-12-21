@@ -1,4 +1,4 @@
-import { defineRule } from "vite-plus/lint/plugins";
+import { defineRule } from "@oxlint/plugins";
 
 import { arrayMethodTarget, isKnownArrayExpression, unwrapArrayExpression } from "../shared/array-method.ts";
 

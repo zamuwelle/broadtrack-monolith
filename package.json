@@ -4,8 +4,8 @@
     "scripts": {
         "build": "bun --bun x vp build",
         "build:ssr": "bun --bun x vp build && bun --bun x vp build --ssr",
-        "check": "bun fmt --check && bun --bun x vp check --no-fmt && bun --bun x biome lint .",
-        "check:fix": "bun fmt && bun --bun x vp check --no-fmt --fix && bun --bun x biome lint --write .",
+        "check": "bun fmt --no-script --check && bun lint --no-script && bun --bun x biome lint .",
+        "check:fix": "bun fmt --no-script && bun lint --no-script --fix && bun --bun x biome lint --write .",
         "dev": "bun --bun x concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"bun run dev:server\" \"bun run dev:queue\" \"bun run dev:vite\"",
         "dev:queue": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
         "dev:server": "bun --bun x nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
@@ -29,6 +29,7 @@
     "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@cloudflare/oxlint-config": "^0.3.0",
+        "@oxlint/plugins": "^1.98.0",
         "@types/node": "^26.6.12",
         "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^3.2.1",
