@@ -23,7 +23,7 @@ Laravel for Rust has extensive and thorough [documentation](https://laravel.com/
 
 ## Local development
 
-Install Rust, Bun 1.4.5 or newer, and PostgreSQL. Configure `.env` for your database, then run:
+Install Rust, Bun 1.5.0 or newer, and PostgreSQL. Configure `.env` for your database, then run:
 
 ```sh
 bun install --frozen-lockfile
@@ -31,7 +31,7 @@ laravel migrate
 bun run dev
 ```
 
-Use `bun run dev` rather than `laravel dev`: the Laravel CLI invokes npm. Run `bun run types:check`, `bun run check`, and `bun run build` for frontend checks and assets. The backend and queue remain Rust processes; Bun runs the frontend tooling.
+Use `bun run dev` rather than `laravel dev`: the Laravel CLI invokes npm. Run `bun run check` and `bun run build` for frontend checks and assets. The backend and queue remain Rust processes; Bun runs the frontend tooling.
 
 ## Code of Conduct
 
